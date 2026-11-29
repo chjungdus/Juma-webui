@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://juma-webui.de/</loc>
-    <lastmod>2026-11-15</lastmod>
-  </url>
+  <url><loc>https://juma-webui.de/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://juma-webui.de/preise/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://juma-webui.de/social-media/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://juma-webui.de/faq/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://juma-webui.de/kontakt/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

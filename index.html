@@ -1,1221 +1,240 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JUMA Webdesign Düsseldorf – Website für Restaurant & Café ab 150 €</title>
-<meta name="description" content="Website für Ihr Restaurant oder Café ab 150 € – fertig in 48 Stunden. JUMA Webdesign Düsseldorf: günstig, professionell, mobiloptimiert. Jetzt kostenlos anfragen!" />
-<link rel="canonical" href="https://juma-webui.de/" />
-<meta name="robots" content="index, follow, max-image-preview:large" />
-<meta property="og:title" content="JUMA Webdesign – Website für Restaurant & Café ab 150 €" />
-<meta property="og:description" content="Professionelle Website für Ihr Restaurant ab 150 € – fertig in 48 Stunden. Günstig, mobiloptimiert, direkt ansprechbar." />
-<meta property="og:url" content="https://juma-webui.de/" />
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="de_DE" />
-<meta property="og:site_name" content="JUMA Webdesign" />
-<meta property="og:image" content="https://juma-webui.de/jumalogo.jpeg" />
-<meta name="twitter:card" content="summary" />
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "JUMA Webdesign",
-  "description": "Professionelle Websites für Restaurants & Cafés in Düsseldorf. Ab 150 €, fertig in 48 Stunden.",
-  "url": "https://juma-webui.de/",
-  "telephone": "+4917680257270",
-  "email": "mateo.sdlm@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Düsseldorf",
-    "addressCountry": "DE"
-  },
-  "areaServed": [{"@type": "City", "name": "Düsseldorf"}, {"@type": "AdministrativeArea", "name": "Nordrhein-Westfalen"}],
-  "serviceType": "Webdesign für Restaurants und Cafés",
-  "logo": "https://juma-webui.de/jumalogo.jpeg",
-  "image": "https://juma-webui.de/jumalogo.jpeg",
-  "priceRange": "ab 150 €"
-}
-</script>
-<meta name="google-site-verification" content="k0bu4miHpwuY63nLZTKS-OfTh96vTbPEmX8dD283DvA" />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<script>
-var MAIL = ['mateo','.sdlm','@','gmail','.com'].join('');
-window.showPage = function(id) {
-  document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
-  var el = document.getElementById(id);
-  if(el) el.style.display='block';
-  window.scrollTo(0,0);
-  document.querySelectorAll('[data-page]').forEach(function(a){
-    a.classList.toggle('nav-active', a.getAttribute('data-page')===id);
-  });
-  var mm = document.getElementById('mobileMenu');
-  if(mm && mm.classList.contains('open')) window.toggleMenu();
-};
-window.openModal = function(){
-  document.getElementById('contactModal').classList.add('open');
-  document.body.style.overflow='hidden';
-};
-window.openModalWithContext = function(context){
-  var modal = document.getElementById('contactModal');
-  var waLink = modal.querySelector('.co-wa-link');
-  var waMessages = {
-    'socialmedia': 'Hallo! Ich interessiere mich für die Social Media Betreuung (Instagram & TikTok) von JUMA. Können wir kurz sprechen?',
-    'default': 'Hallo, ich interessiere mich für eine Website von JUMA!'
-  };
-  var msg = waMessages[context] || waMessages['default'];
-  if(waLink) waLink.href = 'https://wa.me/4917680257270?text=' + encodeURIComponent(msg);
-  modal.classList.add('open');
-  document.body.style.overflow='hidden';
-};
-window.closeModal = function(){
-  document.getElementById('contactModal').classList.remove('open');
-  document.body.style.overflow='';
-};
-window.toggleMenu = function(){
-  var m=document.getElementById('mobileMenu');
-  var b=document.getElementById('hamburger');
-  m.classList.toggle('open');
-  b.classList.toggle('open');
-  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
-};
-window.submitQuickForm = function(e){
-  e.preventDefault();
-  var n=document.getElementById('qname').value;
-  var p=document.getElementById('qphone').value;
-  var s=document.getElementById('qservice').value;
-  var m=document.getElementById('qmsg').value;
-  var waText='Hallo! Ich heiße '+n+' und interessiere mich für: '+s+(m?' – '+m:'');
-  var body='Name: '+n+'\nTelefon: '+p+'\nService: '+s+(m?'\n\nBeschreibung: '+m:'');
-  window.location.href='mailto:'+MAIL+'?subject=Anfrage+JUMA+Webdesign&body='+encodeURIComponent(body);
-  setTimeout(function(){
-    window.open('https://wa.me/4917680257270?text='+encodeURIComponent(waText),'_blank');
-  },800);
-};
-window.submitForm = function(e){
-  e.preventDefault();
-  var n=document.getElementById('fn').value;
-  var em=document.getElementById('fe').value;
-  var t=document.getElementById('ft').value;
-  var pk=document.getElementById('fp').value;
-  var ms=document.getElementById('fm').value;
-  var bud=document.getElementById('fb') ? document.getElementById('fb').value : '';
-  var body='Name: '+n+'\nE-Mail: '+em+'\nTelefon: '+t+'\nService: '+pk+(bud?'\nBudget: '+bud:'')+'\n\nProjektbeschreibung:\n'+ms;
-  // Email
-  window.location.href='mailto:'+MAIL+'?subject=Projektanfrage%20JUMA&body='+encodeURIComponent(body);
-  // WhatsApp after short delay
-  setTimeout(function(){
-    var waText='Hallo! Ich interessiere mich für '+pk+'. Name: '+n+', Tel: '+t;
-    window.open('https://wa.me/4917680257270?text='+encodeURIComponent(waText),'_blank');
-  }, 1000);
-};
-window.acceptCookies = function(){
-  document.getElementById('cookieBanner').style.display='none';
-  try{ localStorage.setItem('juma_ck','1'); }catch(e){}
-};
-window.declineCookies = function(){
-  document.getElementById('cookieBanner').style.display='none';
-  try{ localStorage.setItem('juma_ck','0'); }catch(e){}
-};
-document.addEventListener('DOMContentLoaded', function(){
-  showPage('start');
-  var banner = document.getElementById('cookieBanner');
-  try{
-    if(!localStorage.getItem('juma_ck')) banner.style.display='flex';
-  }catch(e){ banner.style.display='flex'; }
-  document.getElementById('contactModal').addEventListener('click',function(e){
-    if(e.target===this) window.closeModal();
-  });
-  window.addEventListener('scroll',function(){
-    document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape') window.closeModal();
-  });
-  // inject email safely
-  document.querySelectorAll('.inject-mail').forEach(function(el){
-    el.href='mailto:'+MAIL;
-    el.textContent=MAIL;
-  });
-});
-</script>
-<style>
-:root{
-  --black:#0c0c0c; --white:#fafaf7; --gold:#c9a84c;
-  --gold-light:#e8c97a; --gray:#777; --dark:#191919; --card:#141414;
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
-body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--black); color:var(--white);
-  overflow-x:hidden; width:100%;
-  -webkit-font-smoothing:antialiased;
-}
-.page{ display:none; width:100%; overflow-x:hidden; }
-
-/* ── NAV ── */
-nav{
-  position:fixed; top:0; left:0; right:0; z-index:1000;
-  display:flex; justify-content:space-between; align-items:center;
-  padding:20px 32px;
-  background:rgba(12,12,12,0.92); backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(201,168,76,0.12);
-  transition:all 0.4s ease; gap:16px;
-}
-nav.scrolled{ padding:13px 32px; background:rgba(12,12,12,0.98); top:33px; }
-.nav-logo{
-  font-family:'Playfair Display',serif; font-size:1.55rem;
-  font-weight:900; color:var(--gold); cursor:pointer; letter-spacing:0.08em;
-}
-.nav-links{ display:flex; gap:14px; list-style:none; align-items:center; flex-shrink:1; min-width:0; }
-.nav-links a{
-  color:rgba(250,250,247,0.5); text-decoration:none; font-size:0.74rem;
-  font-weight:400; cursor:pointer; transition:color 0.3s;
-  letter-spacing:0.02em; white-space:nowrap;
-}
-.nav-links a:hover, .nav-links a.nav-active{ color:var(--white); }
-.nav-cta{
-  background:var(--gold)!important; color:var(--black)!important;
-  padding:8px 16px!important; border-radius:1px;
-  font-weight:700!important; letter-spacing:0.04em!important;
-  font-size:0.72rem!important; transition:background 0.3s!important;
-  white-space:nowrap; flex-shrink:0;
-}
-.nav-cta:hover{ background:var(--gold-light)!important; color:var(--black)!important; }
-.hamburger{
-  display:none; flex-direction:column; gap:5px;
-  cursor:pointer; background:none; border:none; padding:4px;
-}
-.hamburger span{
-  display:block; width:22px; height:1.5px;
-  background:var(--white); border-radius:0; transition:all 0.3s;
-}
-.hamburger.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
-.hamburger.open span:nth-child(2){ opacity:0; }
-.hamburger.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
-
-/* ── MOBILE MENU ── */
-.mobile-menu{
-  display:none; position:fixed; inset:0;
-  background:rgba(8,8,8,0.99); z-index:999;
-  flex-direction:column; align-items:center; justify-content:center; gap:14px;
-  overflow-y:auto; padding:60px 20px 30px;
-}
-.mobile-menu.open{ display:flex; }
-.mobile-menu a{
-  color:rgba(250,250,247,0.7); text-decoration:none;
-  font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; cursor:pointer;
-  transition:color 0.2s;
-}
-.mobile-menu a:hover{ color:var(--gold); }
-.mobile-cta{
-  background:var(--gold)!important; color:var(--black)!important;
-  padding:12px 36px; border-radius:1px;
-  font-family:'DM Sans',sans-serif!important; font-size:0.85rem!important; font-weight:700!important;
-  letter-spacing:0.06em!important; margin-top:6px;
-}
-.mobile-close{
-  position:absolute; top:28px; right:28px;
-  background:none; border:none; color:rgba(250,250,247,0.4); font-size:1.6rem; cursor:pointer;
-}
-
-/* ── COOKIE ── */
-#cookieBanner{
-  display:none; position:fixed; bottom:0; left:0; right:0; z-index:2000;
-  background:#141414; border-top:1px solid rgba(201,168,76,0.15);
-  padding:20px 48px; gap:16px;
-  align-items:center; justify-content:space-between; flex-wrap:wrap;
-}
-.ck-text{ font-size:0.83rem; color:rgba(250,250,247,0.5); line-height:1.6; max-width:680px; }
-.ck-text a{ color:var(--gold); cursor:pointer; text-decoration:underline; }
-.ck-btns{ display:flex; gap:10px; flex-shrink:0; }
-.ck-accept{
-  background:var(--gold); color:var(--black); border:none;
-  padding:10px 24px; border-radius:1px; font-size:0.82rem; font-weight:700;
-  cursor:pointer; letter-spacing:0.04em; transition:background 0.2s;
-}
-.ck-accept:hover{ background:var(--gold-light); }
-.ck-decline{
-  background:transparent; color:rgba(250,250,247,0.4);
-  border:1px solid rgba(255,255,255,0.1); padding:10px 18px;
-  border-radius:1px; font-size:0.82rem; cursor:pointer; transition:all 0.2s;
-}
-.ck-decline:hover{ color:var(--white); border-color:rgba(255,255,255,0.25); }
-
-/* ── MODAL ── */
-.modal-overlay{
-  display:none; position:fixed; inset:0;
-  background:rgba(0,0,0,0.9); z-index:3000;
-  align-items:center; justify-content:center; padding:20px;
-}
-.modal-overlay.open{ display:flex; }
-.modal{
-  background:#161616; border:1px solid rgba(201,168,76,0.18);
-  border-radius:2px; padding:44px; max-width:460px; width:100%;
-  position:relative; animation:fadeUp 0.35s ease;
-}
-.modal-close{
-  position:absolute; top:16px; right:20px;
-  background:none; border:none; color:rgba(250,250,247,0.3); font-size:1.2rem; cursor:pointer;
-  transition:color 0.2s;
-}
-.modal-close:hover{ color:var(--white); }
-.modal h3{ font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:8px; }
-.modal-sub{ color:rgba(250,250,247,0.45); font-size:0.86rem; margin-bottom:28px; line-height:1.65; }
-.contact-options{ display:flex; flex-direction:column; gap:10px; }
-.contact-option{
-  display:flex; align-items:center; gap:14px;
-  background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
-  border-radius:2px; padding:16px 18px;
-  text-decoration:none; color:var(--white); transition:all 0.25s; cursor:pointer;
-}
-.contact-option:hover{ border-color:rgba(201,168,76,0.4); background:rgba(201,168,76,0.04); }
-.co-icon{
-  width:40px; height:40px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;
-}
-.co-wa{ background:rgba(37,211,102,0.12); }
-.co-form{ background:rgba(99,102,241,0.12); }
-.co-text strong{ display:block; font-size:0.88rem; margin-bottom:2px; }
-.co-text span{ font-size:0.74rem; color:var(--gray); }
-
-/* ── COMMON ── */
-.stag{
-  font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase;
-  color:var(--gold); margin-bottom:16px; display:block;
-}
-.stitle{
-  font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3.2vw,2.7rem);
-  font-weight:700; line-height:1.18; margin-bottom:24px;
-}
-.btn-g{
-  background:var(--gold); color:var(--black); padding:15px 40px;
-  font-weight:700; font-size:0.85rem; border-radius:1px; letter-spacing:0.05em;
-  border:none; cursor:pointer; transition:background 0.25s,transform 0.2s; display:inline-block;
-}
-.btn-g:hover{ background:var(--gold-light); transform:translateY(-1px); }
-.btn-o{
-  border:1px solid rgba(250,250,247,0.2); color:rgba(250,250,247,0.8);
-  padding:15px 40px; font-size:0.85rem; border-radius:1px; letter-spacing:0.05em;
-  transition:all 0.25s; background:none; cursor:pointer; display:inline-block;
-}
-.btn-o:hover{ border-color:var(--gold); color:var(--gold); transform:translateY(-1px); }
-
-/* ── FOOTER ── */
-footer{
-  background:#080808; border-top:1px solid rgba(255,255,255,0.04);
-  padding:32px 64px; display:flex; justify-content:space-between;
-  align-items:center; flex-wrap:wrap; gap:14px;
-}
-.flogo{ font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:900; color:var(--gold); cursor:pointer; letter-spacing:0.06em; }
-.fcopy{ color:rgba(250,250,247,0.18); font-size:0.76rem; letter-spacing:0.02em; }
-.flinks{ display:flex; gap:24px; }
-.flinks a{ color:rgba(250,250,247,0.25); text-decoration:none; font-size:0.76rem; cursor:pointer; transition:color 0.2s; letter-spacing:0.02em; }
-.flinks a:hover{ color:var(--gold); }
-
-/* ── WHATSAPP ── */
-.wa-float{
-  position:fixed; bottom:28px; right:28px; z-index:900;
-  width:52px; height:52px; border-radius:50%; background:#25D366;
-  display:flex; align-items:center; justify-content:center;
-  text-decoration:none; font-size:1.4rem;
-  box-shadow:0 8px 32px rgba(37,211,102,0.3); transition:transform 0.2s,box-shadow 0.2s;
-}
-.wa-float:hover{ transform:scale(1.06); box-shadow:0 12px 40px rgba(37,211,102,0.4); }
-
-/* ══════ START ══════ */
-.hero-wrap{
-  min-height:100vh; display:flex; flex-direction:column;
-  justify-content:center; padding:160px 64px 100px;
-  position:relative; overflow:hidden;
-}
-.hero-bg{
-  position:absolute; inset:0;
-  background:
-    radial-gradient(ellipse 70% 60% at 85% 35%,rgba(201,168,76,0.07) 0%,transparent 65%),
-    radial-gradient(ellipse 40% 40% at 10% 90%,rgba(201,168,76,0.04) 0%,transparent 60%);
-  pointer-events:none;
-}
-.hero-grid{
-  position:absolute; inset:0;
-  background-image:
-    linear-gradient(rgba(201,168,76,0.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(201,168,76,0.06) 1px,transparent 1px);
-  background-size:72px 72px; pointer-events:none;
-}
-.hero-inner{ position:relative; max-width:780px; }
-.hero-badge{
-  display:inline-block; border:1px solid rgba(201,168,76,0.6); color:var(--gold);
-  font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase;
-  padding:7px 18px; border-radius:1px; margin-bottom:32px;
-}
-.hero-h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(3rem,6.5vw,6rem); font-weight:900;
-  line-height:1.02; margin-bottom:28px; letter-spacing:-0.01em;
-}
-.hero-h1 em{ font-style:italic; color:var(--gold); }
-.hero-p{
-  font-size:1rem; line-height:1.9;
-  color:rgba(250,250,247,0.55); max-width:520px; margin-bottom:44px;
-  font-weight:300;
-}
-.hero-btns{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px; }
-.trust-row{
-  display:grid; grid-template-columns:repeat(4,1fr);
-  border:1px solid rgba(201,168,76,0.12); border-radius:1px; overflow:hidden;
-  max-width:700px;
-}
-.trust-cell{
-  padding:24px 16px; text-align:center;
-  border-right:1px solid rgba(201,168,76,0.08);
-}
-.trust-cell:last-child{ border-right:none; }
-.trust-n{ font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; color:var(--gold); line-height:1; }
-.trust-l{ font-size:0.65rem; color:rgba(250,250,247,0.35); text-transform:uppercase; letter-spacing:0.08em; margin-top:7px; line-height:1.5; }
-
-/* HOW */
-.how-section{ padding:96px 64px; background:var(--dark); }
-.how-inner{ max-width:1100px; margin:0 auto; }
-.how-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:56px; }
-.how-step{ text-align:center; padding:32px 16px; border:1px solid rgba(255,255,255,0.04); border-radius:2px; }
-.step-circle{
-  width:48px; height:48px; border-radius:50%;
-  background:transparent; border:1px solid rgba(201,168,76,0.4);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--gold);
-  margin:0 auto 20px;
-}
-.step-t{ font-weight:600; font-size:0.88rem; margin-bottom:8px; letter-spacing:0.01em; }
-.step-d{ font-size:0.78rem; color:rgba(250,250,247,0.35); line-height:1.7; }
-
-/* WHY */
-.why-section{ padding:96px 64px; }
-.why-inner{ max-width:1100px; margin:0 auto; }
-.why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.04); margin-top:56px; }
-.why-card{
-  background:var(--black); padding:40px 32px;
-  transition:background 0.3s;
-}
-.why-card:hover{ background:var(--dark); }
-.why-icon{ font-size:1.4rem; margin-bottom:18px; display:block; opacity:0.85; }
-.why-t{ font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; margin-bottom:12px; }
-.why-d{ font-size:0.83rem; color:rgba(250,250,247,0.42); line-height:1.75; }
-
-/* ══════ ÜBER UNS ══════ */
-.ueber-wrap{ padding:110px 64px 90px; width:100%; }
-.ueber-grid{
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:80px; align-items:center; max-width:1100px; margin:0 auto;
-}
-.ueber-p{ color:rgba(250,250,247,0.55); line-height:1.9; font-size:0.95rem; margin-bottom:16px; font-weight:300; }
-.ueber-p strong{ color:var(--white); font-weight:600; }
-.ueber-stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,0.05); }
-.ueber-stat{
-  background:var(--black); padding:32px;
-  text-align:center; transition:background 0.3s;
-}
-.ueber-stat:hover{ background:var(--dark); }
-.ueber-n{ font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:900; color:var(--gold); line-height:1; }
-.ueber-l{ color:rgba(250,250,247,0.4); font-size:0.75rem; margin-top:8px; line-height:1.4; letter-spacing:0.04em; }
-
-/* ══════ LEISTUNGEN ══════ */
-.leistungen-wrap{ padding:110px 64px 90px; }
-.leistungen-inner{ max-width:1100px; margin:0 auto; }
-.svc-grid{
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:1px; background:rgba(255,255,255,0.05); margin-top:64px;
-}
-.svc-card{
-  background:var(--black); padding:44px 36px;
-  transition:background 0.3s; position:relative; overflow:hidden;
-}
-.svc-card::after{
-  content:''; position:absolute; bottom:0; left:0; right:0;
-  height:1px; background:var(--gold);
-  transform:scaleX(0); transition:transform 0.4s; transform-origin:left;
-}
-.svc-card:hover{ background:var(--dark); }
-.svc-card:hover::after{ transform:scaleX(1); }
-.svc-icon{ font-size:1.6rem; margin-bottom:20px; display:block; opacity:0.8; }
-.svc-t{ font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; margin-bottom:12px; }
-.svc-d{ font-size:0.83rem; color:rgba(250,250,247,0.42); line-height:1.75; }
-
-/* ══════ PORTFOLIO ══════ */
-.portfolio-wrap{ padding:110px 64px 90px; }
-.portfolio-inner{ max-width:1100px; margin:0 auto; }
-.pf-card{
-  display:grid; grid-template-columns:1fr 1fr;
-  background:var(--card); border:1px solid rgba(255,255,255,0.06);
-  overflow:hidden; margin-top:64px;
-}
-.pf-img{
-  background:linear-gradient(135deg,#161616,#1e1e1e);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:12px; min-height:300px; border-right:1px solid rgba(255,255,255,0.05);
-  color:rgba(255,255,255,0.12); font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase;
-}
-.pf-img span{ font-size:2.2rem; opacity:0.2; }
-.pf-info{ padding:52px; display:flex; flex-direction:column; justify-content:center; }
-.pf-tag{ font-size:0.67rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
-.pf-name{ font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; margin-bottom:14px; }
-.pf-desc{ color:rgba(250,250,247,0.45); font-size:0.87rem; line-height:1.8; margin-bottom:28px; font-weight:300; }
-.pf-link{ color:var(--gold); text-decoration:none; font-size:0.83rem; font-weight:500; transition:gap 0.25s; display:inline-flex; align-items:center; gap:8px; letter-spacing:0.03em; }
-.pf-link:hover{ gap:14px; }
-
-/* ══════ PREISE ══════ */
-.preise-wrap{ padding:110px 64px 90px; }
-.preise-inner{ max-width:1100px; margin:0 auto; }
-.price-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.05); margin-top:64px; align-items:start; }
-.price-card{ background:var(--black); padding:44px 36px; position:relative; transition:background 0.3s; }
-.price-card:hover{ background:var(--dark); }
-.price-card.feat{ background:var(--dark); border-top:2px solid var(--gold); }
-.price-card.feat::before{
-  content:'Empfohlen'; position:absolute; top:-13px; left:50%; transform:translateX(-50%);
-  background:var(--gold); color:var(--black); font-size:0.65rem; font-weight:700;
-  letter-spacing:0.1em; text-transform:uppercase; padding:4px 16px; white-space:nowrap;
-}
-.price-name{ font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gray); margin-bottom:16px; }
-.price-num{ font-family:'Playfair Display',serif; font-size:3rem; font-weight:700; line-height:1; margin-bottom:4px; }
-.price-num span{ font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--gray); font-weight:300; }
-.price-desc{ color:rgba(250,250,247,0.38); font-size:0.82rem; margin-bottom:28px; line-height:1.65; min-height:44px; font-weight:300; }
-.price-div{ height:1px; background:rgba(255,255,255,0.06); margin-bottom:28px; }
-.price-feats{ list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:36px; }
-.price-feats li{ display:flex; align-items:flex-start; gap:12px; font-size:0.83rem; color:rgba(250,250,247,0.58); line-height:1.5; }
-.price-feats li::before{ content:'—'; color:var(--gold); font-weight:400; flex-shrink:0; }
-.price-btn{ display:block; text-align:center; padding:14px; font-size:0.82rem; font-weight:600; transition:all 0.25s; cursor:pointer; font-family:'DM Sans',sans-serif; width:100%; border:none; letter-spacing:0.05em; }
-.price-btn-o{ border:1px solid rgba(255,255,255,0.15); color:rgba(250,250,247,0.6); background:transparent; }
-.price-btn-o:hover{ border-color:var(--gold); color:var(--gold); }
-.price-btn-f{ background:var(--gold); color:var(--black); border:none; }
-.price-btn-f:hover{ background:var(--gold-light); }
-
-/* ══════ KONTAKT ══════ */
-.kontakt-wrap{ padding:110px 64px 90px; }
-.kontakt-grid{ max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
-.k-info-p{ color:rgba(250,250,247,0.45); line-height:1.85; font-size:0.92rem; margin-bottom:40px; font-weight:300; }
-.k-detail{ display:flex; align-items:center; gap:16px; margin-bottom:20px; font-size:0.86rem; color:rgba(250,250,247,0.5); text-decoration:none; transition:color 0.2s; }
-.k-detail:hover{ color:var(--gold); }
-.k-icon{ width:36px; height:36px; background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.15); display:flex; align-items:center; justify-content:center; font-size:0.9rem; flex-shrink:0; }
-.k-form{ display:flex; flex-direction:column; gap:14px; }
-.f-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.f-grp{ display:flex; flex-direction:column; gap:6px; }
-.f-grp label{ font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(250,250,247,0.3); }
-.f-grp input, .f-grp textarea, .f-grp select{
-  background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
-  color:var(--white); padding:14px 16px;
-  font-family:'DM Sans',sans-serif; font-size:0.87rem; outline:none;
-  transition:border-color 0.25s; width:100%; border-radius:0;
-}
-.f-grp input:focus, .f-grp textarea:focus, .f-grp select:focus{ border-color:rgba(201,168,76,0.5); }
-.f-grp select option{ background:#1a1a1a; }
-.f-grp textarea{ resize:none; min-height:120px; font-weight:300; }
-.f-submit{
-  background:var(--gold); color:var(--black); border:none;
-  padding:15px 32px; font-family:'DM Sans',sans-serif; font-size:0.84rem;
-  font-weight:700; cursor:pointer; transition:background 0.25s; align-self:flex-start;
-  letter-spacing:0.05em;
-}
-.f-submit:hover{ background:var(--gold-light); }
-.f-note{ font-size:0.73rem; color:rgba(250,250,247,0.25); line-height:1.5; }
-
-/* ══════ LEGAL ══════ */
-.legal-wrap{ padding:110px 64px 90px; }
-.legal-inner{ max-width:760px; margin:0 auto; }
-.legal-inner h2.legal-title{ font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; margin:0 0 40px; color:inherit; letter-spacing:normal; text-transform:none; }
-.legal-inner h2{ font-size:0.75rem; font-weight:600; margin:32px 0 10px; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; }
-.legal-inner p{ color:rgba(250,250,247,0.5); line-height:1.9; font-size:0.9rem; margin-bottom:8px; font-weight:300; }
-.legal-inner a{ color:var(--gold); }
-.legal-back{
-  display:inline-flex; align-items:center; gap:8px;
-  color:rgba(250,250,247,0.35); cursor:pointer; font-size:0.8rem;
-  margin-bottom:40px; border:none; background:none; font-family:'DM Sans',sans-serif;
-  letter-spacing:0.04em; transition:color 0.2s;
-}
-.legal-back:hover{ color:var(--gold); }
-
-@keyframes fadeUp{ from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-
-/* ══════ MOBILE ══════ */
-@media(max-width:900px){
-  #topbar{ display:none!important; }
-  nav{ padding:14px 20px; top:0!important; }
-  nav.scrolled{ padding:12px 20px; top:0!important; }
-  .hero-wrap{ padding:100px 24px 64px!important; }
-  .hero-inner{ grid-template-columns:1fr!important; gap:32px!important; }
-  .nav-links{ display:none; }
-  .hamburger{ display:flex; }
-  .hero-wrap{ padding:90px 24px 64px; }
-  .hero-btns{ flex-direction:column; }
-  .hero-btns .btn-g, .hero-btns .btn-o{ text-align:center; width:100%; padding:16px 20px; }
-  .trust-row{ grid-template-columns:1fr 1fr; }
-  .trust-cell{ border-right:none; border-bottom:1px solid rgba(201,168,76,0.08); }
-  .trust-cell:nth-child(2n){ border-right:none; }
-  .trust-cell:nth-last-child(-n+2){ border-bottom:none; }
-  .how-section,.why-section{ padding:64px 24px; }
-  .how-grid{ grid-template-columns:1fr 1fr; gap:1px; }
-  .why-grid{ grid-template-columns:1fr; }
-  .ueber-wrap,.leistungen-wrap,.portfolio-wrap,.preise-wrap,.kontakt-wrap,.legal-wrap{ padding:80px 24px 56px; }
-  .ueber-grid,.kontakt-grid{ grid-template-columns:1fr; gap:40px; }
-  .ueber-stats-grid{ grid-template-columns:1fr 1fr; }
-  .svc-grid{ grid-template-columns:1fr; }
-  .pf-card{ grid-template-columns:1fr; }
-  .pf-img{ min-height:180px; border-right:none; border-bottom:1px solid rgba(255,255,255,0.05); }
-  .pf-info{ padding:32px 24px; }
-  .price-grid{ grid-template-columns:1fr; gap:1px; }
-  .f-row{ grid-template-columns:1fr; }
-  footer{ flex-direction:column; align-items:flex-start; padding:24px 20px; }
-  #cookieBanner{ padding:16px 20px; }
-  .modal{ padding:28px 20px; }
-  .wa-float{ width:48px; height:48px; font-size:1.3rem; bottom:20px; right:16px; }
-}
-@media(max-width:480px){
-  .hero-h1{ font-size:2.6rem; }
-  .trust-row{ grid-template-columns:1fr; }
-  .trust-cell{ border-right:none; border-bottom:1px solid rgba(201,168,76,0.08); }
-  .trust-cell:last-child{ border-bottom:none; }
-  .how-grid{ grid-template-columns:1fr; }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUMA Webdesign Düsseldorf: Restaurant-Website ab 150 €</title>
+<meta name="description" content="Website für Ihr Restaurant oder Café ab 150 €, die Starter-Website ist in 48 Stunden fertig. Festpreis, kein Abo, bezahlt wird nach Freigabe. JUMA Webdesign Düsseldorf.">
+<link rel="canonical" href="https://juma-webui.de/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0c0c0c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="JUMA Webdesign">
+<meta property="og:title" content="JUMA Webdesign Düsseldorf: Restaurant-Website ab 150 €">
+<meta property="og:description" content="Website für Ihr Restaurant oder Café ab 150 €, die Starter-Website ist in 48 Stunden fertig. Festpreis, kein Abo, bezahlt wird nach Freigabe. JUMA Webdesign Düsseldorf.">
+<meta property="og:url" content="https://juma-webui.de/">
+<meta property="og:image" content="https://juma-webui.de/jumalogo.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=1">
+<meta name="google-site-verification" content="k0bu4miHpwuY63nLZTKS-OfTh96vTbPEmX8dD283DvA">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://juma-webui.de/#org","name":"JUMA Webdesign","description":"Websites für Restaurants, Cafés und Imbisse in Düsseldorf. Festpreis ab 150 €, Starter-Website in 48 Stunden fertig, bezahlt wird nach Freigabe.","url":"https://juma-webui.de/","telephone":"+4917680257270","email":"mateo.sdlm@gmail.com","logo":"https://juma-webui.de/jumalogo.jpeg","image":"https://juma-webui.de/jumalogo.jpeg","priceRange":"150 € – 400 €","address":{"@type":"PostalAddress","addressLocality":"Düsseldorf","addressRegion":"Nordrhein-Westfalen","addressCountry":"DE"},"areaServed":[{"@type":"City","name":"Düsseldorf"},{"@type":"AdministrativeArea","name":"Nordrhein-Westfalen"}],"serviceType":"Webdesign für Restaurants und Cafés","knowsLanguage":["de"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website-Pakete","itemListElement":[{"@type":"Offer","name":"Website Starter","price":"150","priceCurrency":"EUR","description":"1-seitige Website, Speisekarte und Öffnungszeiten, Kontakt und Adresse, Mobiloptimiert, Fertig in 48 Stunden"},{"@type":"Offer","name":"Website Komplett","price":"250","priceCurrency":"EUR","description":"Bis zu 5 Unterseiten, Speisekarte, Events, Galerie, Google-Maps-Einbindung, Kontaktformular, Instagram-Verlinkung, Mobiloptimiert, Fertig in 3–5 Tagen"},{"@type":"Offer","name":"Website Premium","price":"400","priceCurrency":"EUR","description":"Individuelle Gestaltung, Bis zu 10 Unterseiten, Online-Reservierungssystem, Google Maps und Bewertungen, SEO-Optimierung, Professionelle Fotovorbereitung, Fertig in 5–7 Tagen"},{"@type":"Offer","name":"Basis Pflege","price":"25","priceCurrency":"EUR","description":"25 € pro Monat: Unbegrenzte Textänderungen, Speisekarte und Preise aktualisieren, Events hinzufügen, Fotos austauschen, Antwort innerhalb von 24 Stunden"},{"@type":"Offer","name":"Social Media Starter","price":"39","priceCurrency":"EUR","description":"39 € pro Monat: Alles aus Basis Pflege, 2 Instagram-Posts pro Woche, Captions und Hashtags, Einheitliches Erscheinungsbild, Monatliches Feedback-Gespräch"},{"@type":"Offer","name":"Social Media Pro","price":"59","priceCurrency":"EUR","description":"59 € pro Monat: Alles aus Social Media Starter, Täglich Stories und Reels, TikTok-Betreuung, Wachstumsstrategie, Community Management, Monatliches Reporting"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://juma-webui.de/#website","name":"JUMA Webdesign","url":"https://juma-webui.de/","inLanguage":"de-DE","publisher":{"@id":"https://juma-webui.de/#org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was kostet eine Website bei JUMA?","acceptedAnswer":{"@type":"Answer","text":"Feste Preise: Starter 150 €, Komplett 250 €, Premium 400 €. Einmalig, ohne Abo und ohne versteckte Kosten. Als Kleinunternehmer nach § 19 UStG berechnen wir keine Umsatzsteuer."}},{"@type":"Question","name":"Wie lange dauert die Erstellung?","acceptedAnswer":{"@type":"Answer","text":"Das Starter-Paket ist in der Regel innerhalb von 48 Stunden fertig, Komplett in 3–5 Tagen, Premium in 5–7 Tagen. Das hängt auch davon ab, wie schnell Texte, Fotos und Speisekarte vorliegen."}},{"@type":"Question","name":"Muss ich vorher etwas bezahlen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Bezahlt wird nach Fertigstellung und Ihrer Freigabe. Nur die monatlichen Pflege- und Social-Media-Pakete werden im Voraus für den Monat berechnet."}},{"@type":"Question","name":"Brauche ich technisches Wissen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Sie schicken uns Ihre Inhalte, also Texte, Bilder, Logo und Speisekarte. Den Rest machen wir."}},{"@type":"Question","name":"Was passiert nach der Fertigstellung?","acceptedAnswer":{"@type":"Answer","text":"Ihre Website geht online. Mit der Basis Pflege für 25 € im Monat halten wir Speisekarte, Preise, Events und Fotos aktuell."}},{"@type":"Question","name":"Kann ich die Website später ändern lassen?","acceptedAnswer":{"@type":"Answer","text":"Ja. In der Basis Pflege sind unbegrenzte Textänderungen enthalten. Sie schreiben uns per WhatsApp, wir antworten innerhalb von 24 Stunden."}}]}</script>
 </head>
 <body>
-
-<!-- COOKIE -->
-<div id="cookieBanner">
-  <div class="ck-text">🍪 Diese Website verwendet Cookies. Mehr in der <a onclick="showPage('datenschutz')">Datenschutzerklärung</a>.</div>
-  <div class="ck-btns">
-    <button class="ck-decline" onclick="declineCookies()">Ablehnen</button>
-    <button class="ck-accept" onclick="acceptCookies()">Alle akzeptieren</button>
-  </div>
-</div>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="contactModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <h3>Jetzt Kontakt aufnehmen</h3>
-    <p class="modal-sub">Kostenlos &amp; unverbindlich – wir melden uns innerhalb von 24 Stunden.</p>
-    <div class="contact-options">
-      <a href="https://wa.me/4917680257270?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20von%20JUMA!" target="_blank" class="contact-option co-wa-link">
-        <div class="co-icon co-wa">💬</div>
-        <div class="co-text"><strong>WhatsApp schreiben</strong><span>+49 176 80257270 · Schnellste Antwort</span></div>
-      </a>
-      <div class="contact-option" onclick="closeModal(); showPage('kontakt');">
-        <div class="co-icon co-form">📋</div>
-        <div class="co-text"><strong>Kontaktformular ausfüllen</strong><span>Anfrage per E-Mail senden</span></div>
-      </div>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="JUMA Webdesign, zur Startseite">JUM<span>A</span></a>
+    <nav class="nav-links" aria-label="Hauptnavigation"><a href="/" aria-current="page">Start</a><a href="/#leistungen">Leistungen</a><a href="/preise/">Preise</a><a href="/social-media/">Social Media</a><a href="/faq/">FAQ</a><a href="/kontakt/">Kontakt</a></nav>
+    <div class="nav-right">
+      <a class="nav-wa" href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.69-1.49a11.3 11.3 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg> WhatsApp</a>
+      <a class="btn btn-gold btn-sm" href="/kontakt/">Jetzt anfragen</a>
+      <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
   </div>
-</div>
+  <nav class="mnav" id="mnav" aria-label="Mobile Navigation"><a href="/" aria-current="page">Start</a><a href="/#leistungen">Leistungen</a><a href="/preise/">Preise</a><a href="/social-media/">Social Media</a><a href="/faq/">FAQ</a><a href="/kontakt/">Kontakt</a><a class="btn btn-gold" href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.69-1.49a11.3 11.3 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg> Per WhatsApp anfragen</a></nav>
+</header>
+<main id="inhalt">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill rv"><i></i>Webdesign für Restaurants und Cafés · Düsseldorf</span>
+      <h1 class="rv d1">Die Website für Ihr Restaurant. <em>Ab 150 €.</em></h1>
+      <p class="hero-sub rv d2">Speisekarte, Öffnungszeiten und Anfahrt, schön gestaltet und fürs Handy gemacht. <strong>Festpreis, kein Abo</strong>, und bezahlt wird erst nach Fertigstellung und Ihrer Freigabe.</p>
+      <ul class="checks rv d2"><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Festpreis ab 150 €</li><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Starter in 48 Stunden fertig</li><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Kein Abo, keine versteckten Kosten</li><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Bezahlt wird nach Freigabe</li></ul>
+      <div class="hero-cta rv d3">
+        <a class="btn btn-gold" href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.69-1.49a11.3 11.3 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg> Per WhatsApp anfragen</a>
+        <a class="btn btn-ghost" href="/preise/">Preise ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="hero-note rv d3">Kostenlos und unverbindlich · Antwort innerhalb von 24 Stunden</p>
+    </div>
+    <div class="mock-wrap rv d2" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>ihr-restaurant.de</span></div>
+        <div class="mock-hero"><small>Trattoria · Düsseldorf</small><b>Ihr Restaurant</b><p>Frisch gekocht, jeden Tag.</p><div class="mock-btns"><span>Speisekarte</span><span>Anrufen</span></div></div>
+        <div class="mock-body">
+          <div class="mock-menu"><b>Speisekarte</b><ul><li><span>Pasta della Casa</span><span>12,50</span></li><li><span>Pizza Margherita</span><span>9,00</span></li><li><span>Tiramisu</span><span>6,50</span></li></ul></div>
+          <div class="mock-info"><b>Heute geöffnet</b>12–22 Uhr<div class="mock-map"></div></div>
+        </div>
+        <span class="mock-tag">Beispiel-Entwurf</span>
+      </div>
+      <div class="float float-1"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.69-1.49a11.3 11.3 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg></span><span><b>Neue Anfrage</b><small>über Ihre Website</small></span></div>
+      <div class="float float-2"><span class="ic g"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Zahlung nach Freigabe</b><small>Erst sehen, dann bezahlen</small></span></div>
+    </div>
+  </div>
+</section>
+<section class="facts" aria-label="JUMA in Zahlen"><div class="wrap"><ul>
+  <li class="rv"><b>ab 150 €</b><span>Festpreis, ohne Abo</span></li>
+  <li class="rv d1"><b>48 h</b><span>bis Ihre Starter-Website fertig ist</span></li>
+  <li class="rv d2"><b>24 h</b><span>bis Sie eine Antwort haben</span></li>
+  <li class="rv d3"><b>0 €</b><span>Anzahlung, bezahlt wird nach Freigabe</span></li>
+</ul></div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Webdesign für Restaurants</span><span>Festpreis ab 150 €</span><span>Fertig in 48 Stunden</span><span>Speisekarte online</span><span>Mobiloptimiert</span><span>Google Maps</span><span>Instagram und TikTok</span><span>Zahlung nach Freigabe</span><span>Direkter Ansprechpartner</span><span>Düsseldorf und Umgebung</span><span>Webdesign für Restaurants</span><span>Festpreis ab 150 €</span><span>Fertig in 48 Stunden</span><span>Speisekarte online</span><span>Mobiloptimiert</span><span>Google Maps</span><span>Instagram und TikTok</span><span>Zahlung nach Freigabe</span><span>Direkter Ansprechpartner</span><span>Düsseldorf und Umgebung</span></div></div>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" onclick="toggleMenu()">✕</button>
-  <a href="#" onclick="showPage('start'); return false;">Start</a>
-  <a href="#" onclick="showPage('ueber'); return false;">Über uns</a>
-  <a href="#" onclick="showPage('leistungen'); return false;">Leistungen</a>
-  <a href="#" onclick="showPage('socialmedia'); return false;">Social Media</a>
-  
-  <a href="#" onclick="showPage('preise'); return false;">Preise</a>
-  <a href="#" onclick="showPage('faq'); return false;">FAQ</a>
-  <a href="#" onclick="showPage('kontakt'); return false;">Kontakt</a>
-  <a href="#" class="mobile-cta" onclick="toggleMenu(); openModal(); return false;">Jetzt anfragen</a>
-</div>
-
-<!-- TOP BAR -->
-<div id="topbar" style="background:#080808;border-bottom:1px solid rgba(201,168,76,0.1);padding:8px 64px;display:flex;justify-content:flex-end;align-items:center;gap:24px;font-size:0.75rem;color:rgba(250,250,247,0.45);position:fixed;top:0;left:0;right:0;z-index:1001;">
-  <a href="tel:+4917680257270" style="color:rgba(250,250,247,0.45);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(250,250,247,0.45)'">📞 +49 176 80257270</a>
-  <span style="color:rgba(255,255,255,0.1);">|</span>
-  <a class="inject-mail" style="color:rgba(250,250,247,0.45);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(250,250,247,0.45)'">✉️</a>
-  <span style="color:rgba(255,255,255,0.1);">|</span>
-  <span style="color:rgba(201,168,76,0.8);font-weight:700;">Website ab 150 € · Fertig in 48h</span>
-</div>
-
-<!-- NAV -->
-<nav id="navbar" style="top:33px;">
-  <div class="nav-logo" onclick="showPage('start')">JUMA</div>
-  <ul class="nav-links">
-    <li><a data-page="start" onclick="showPage('start')">Start</a></li>
-    <li><a data-page="ueber" onclick="showPage('ueber')">Über uns</a></li>
-    <li><a data-page="leistungen" onclick="showPage('leistungen')">Leistungen</a></li>
-    <li><a data-page="socialmedia" onclick="showPage('socialmedia')">Social Media</a></li>
-    <li></li>
-    <li><a data-page="preise" onclick="showPage('preise')">Preise</a></li>
-    <li><a data-page="faq" onclick="showPage('faq')">FAQ</a></li>
-    <li><a data-page="kontakt" onclick="showPage('kontakt')">Kontakt</a></li>
-    <li><a class="nav-cta" onclick="openModal()">Jetzt anfragen</a></li>
+<section class="sec"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Das Problem</span><h2 class="h2">Drei Gründe, warum Gäste Ihr Restaurant online <em class="gold">nicht</em> finden.</h2><p class="lead">Gutes Essen allein reicht nicht. Diese drei Dinge kosten Restaurants im Netz die meisten Gäste.</p></div>
+  <ul class="grid3">
+    <li class="card rv"><div class="card-art"><div class="art-pdf"><div class="file"><b>PDF</b><span>speisekarte_final.pdf<br><small>wird geladen …</small></span></div><div class="bar"><i></i></div><small>Gäste warten nicht auf große Dateien.</small></div></div>
+      <div class="card-in"><span class="num">01</span><h3>Die Speisekarte ist ein PDF</h3><p>Gäste wollen auf dem Handy schnell sehen, was es gibt und was es kostet. Eine große PDF-Datei lädt langsam und ist kaum lesbar.</p><p class="fix">Bei JUMA: Ihre Speisekarte direkt auf der Website, übersichtlich und leicht zu aktualisieren.</p></div></li>
+    <li class="card rv d1"><div class="card-art"><div class="art-search"><div class="q">Restaurant in der Nähe</div><div class="r"><i></i><span></span></div><div class="r"><i></i><span></span></div><div class="r"><i></i><span></span></div><div class="r you"><i></i><span>Ihr Restaurant?</span></div></div></div>
+      <div class="card-in"><span class="num">02</span><h3>Bei Google nicht zu finden</h3><p>Wer hungrig sucht, entscheidet sich zwischen den ersten Treffern. Ohne eigene Website mit klaren Angaben fehlt Ihr Restaurant dort oft.</p><p class="fix">Bei JUMA: Adresse, Öffnungszeiten und Karte so aufbereitet, dass Gäste und Google sie sofort verstehen.</p></div></li>
+    <li class="card rv d2"><div class="card-art"><span class="art-tag">Gast weg</span><div class="art-phone"><i></i><small>Lädt …</small></div></div>
+      <div class="card-in"><span class="num">03</span><h3>Auf dem Handy springen Gäste ab</h3><p>Die meisten Gäste suchen mit dem Smartphone. Ist die Seite dort langsam oder unübersichtlich, bestellen sie woanders.</p><p class="fix">Bei JUMA: jede Website mobiloptimiert, mit Anruf- und WhatsApp-Knopf direkt im Blick.</p></div></li>
   </ul>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+</div></section>
 
-<!-- ══ START ══ -->
-<div class="page" id="start">
-  <div class="hero-wrap">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-inner" style="max-width:1100px;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;">
+<section class="sec sec-alt" id="leistungen"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Leistungen</span><h2 class="h2">Alles, was Ihr Restaurant online braucht.</h2><p class="lead">Von der ersten Idee bis zur fertigen Website und darüber hinaus. Aus einer Hand, ohne Agentur-Aufschlag.</p></div>
+  <ul class="grid3">
+    <li class="svc dark rv"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 11v10M16 3c-1.7 1.6-2.5 3.6-2.5 6 0 1.9 1.1 3 2.5 3v9"/></svg></span><h3>Website zum Festpreis</h3><p>Kein Template von der Stange: Jede Website wird für Ihr Restaurant gestaltet. Sie wissen vorher genau, was sie kostet.</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Starter ab 150 €</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Komplett 250 €, Premium 400 €</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Speisekarte, Events, Galerie</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Starter fertig in 48 Stunden</span></li></ul><a class="more" href="/preise/"><span>Preise ansehen</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li class="svc rv d1"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Gefunden werden</h3><p>Damit Gäste aus der Nähe Sie finden, wenn sie nach einem Restaurant suchen, und sofort sehen, wann Sie geöffnet haben.</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mobiloptimiert</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Google-Maps-Einbindung</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Öffnungszeiten und Anfahrt auf einen Blick</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>SEO-Optimierung im Premium-Paket</span></li></ul><a class="more" href="/#ablauf"><span>So läuft es ab</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li class="svc rv d2"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3>Instagram und TikTok</h3><p>Wir übernehmen Ihre Accounts: Content, Posting-Plan und Betreuung. Sie kochen, wir posten.</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fotos, Reels und Stories</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Monatlicher Content-Kalender</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Community Management</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ab 39 € im Monat</span></li></ul><a class="more" href="/social-media/"><span>Mehr zu Social Media</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+  </ul>
+</div></section>
+
+<section class="sec sec-cream" id="preise"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Preise</span><h2 class="h2">Sie wissen vorher, was Ihre Website kostet.</h2><p class="lead">Einmalige Festpreise ohne versteckte Gebühren. Als Kleinunternehmer nach § 19 UStG berechnen wir keine Umsatzsteuer.</p></div>
+  <ul class="pkgs">
+    <li class="pkg rv d1">
+      
+      <h3>Starter</h3>
+      <p class="for">Für kleine Cafés, die online sichtbar sein möchten.</p>
+      <p class="price"><b>150</b><span>€</span></p>
+      <p class="once">einmalig, keine Umsatzsteuer (§ 19 UStG)</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1-seitige Website</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Speisekarte und Öffnungszeiten</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kontakt und Adresse</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mobiloptimiert</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fertig in 48 Stunden</span></li></ul>
+      <a class="btn btn-line" href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Paket%20Starter%20(150%20%E2%82%AC)." target="_blank" rel="noopener">Starter anfragen</a>
+    </li>
+    <li class="pkg top rv d2">
+      <span class="badge">Beliebteste Wahl</span>
+      <h3>Komplett</h3>
+      <p class="for">Alles, was Ihr Restaurant für einen starken Auftritt braucht.</p>
+      <p class="price"><b>250</b><span>€</span></p>
+      <p class="once">einmalig, keine Umsatzsteuer (§ 19 UStG)</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bis zu 5 Unterseiten</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Speisekarte, Events, Galerie</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Google-Maps-Einbindung</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kontaktformular</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Instagram-Verlinkung</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mobiloptimiert</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fertig in 3–5 Tagen</span></li></ul>
+      <a class="btn btn-gold" href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Paket%20Komplett%20(250%20%E2%82%AC)." target="_blank" rel="noopener">Komplett anfragen</a>
+    </li>
+    <li class="pkg rv d3">
+      
+      <h3>Premium</h3>
+      <p class="for">Für Restaurants, die herausstechen wollen.</p>
+      <p class="price"><b>400</b><span>€</span></p>
+      <p class="once">einmalig, keine Umsatzsteuer (§ 19 UStG)</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Individuelle Gestaltung</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bis zu 10 Unterseiten</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Online-Reservierungssystem</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Google Maps und Bewertungen</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>SEO-Optimierung</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Professionelle Fotovorbereitung</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fertig in 5–7 Tagen</span></li></ul>
+      <a class="btn btn-line" href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Paket%20Premium%20(400%20%E2%82%AC)." target="_blank" rel="noopener">Premium anfragen</a>
+    </li></ul>
+  <h3 class="h2 rv" style="font-size:clamp(26px,3vw,34px);margin-top:72px">Monatliche Pakete</h3>
+  <p class="lead rv">Website aktuell halten oder gleich mit Social Media durchstarten. Monatlich kündbar.</p>
+  <ul class="monthly">
+    <li class="mon rv d1"><h3>Basis Pflege</h3><p class="mp">25 € <small>pro Monat</small></p><p>Ihre Website immer aktuell, ohne Aufwand für Sie.</p><ul><li>Unbegrenzte Textänderungen</li><li>Speisekarte und Preise aktualisieren</li><li>Events hinzufügen</li><li>Fotos austauschen</li><li>Antwort innerhalb von 24 Stunden</li></ul></li>
+    <li class="mon rv d2"><h3>Social Media Starter</h3><p class="mp">39 € <small>pro Monat</small></p><p>Website-Pflege plus erste Social-Media-Präsenz.</p><ul><li>Alles aus Basis Pflege</li><li>2 Instagram-Posts pro Woche</li><li>Captions und Hashtags</li><li>Einheitliches Erscheinungsbild</li><li>Monatliches Feedback-Gespräch</li></ul></li>
+    <li class="mon rv d3"><h3>Social Media Pro</h3><p class="mp">59 € <small>pro Monat</small></p><p>Vollständige Betreuung für mehr Reichweite.</p><ul><li>Alles aus Social Media Starter</li><li>Täglich Stories und Reels</li><li>TikTok-Betreuung</li><li>Wachstumsstrategie</li><li>Community Management</li><li>Monatliches Reporting</li></ul></li></ul>
+  <div class="notes">
+  <div class="note rv"><b>So läuft die Bezahlung</b><p>Keine Anzahlung. Bezahlt wird nach Fertigstellung und Ihrer Freigabe. Monatliche Pakete werden jeweils im Voraus berechnet.</p></div>
+  <div class="note rv d1"><b>Keine Bindung</b><p>Website-Pakete sind einmalige Festpreise. Monatliche Pakete sind mit 2 Wochen Frist zum Monatsende kündbar.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap why">
+  <div class="rv"><span class="eyebrow">Warum JUMA</span><h2 class="h2">Günstig heißt bei uns nicht billig.</h2>
+    <p class="lead">Kein Callcenter, kein Projektmanager dazwischen und keine unnötigen Kosten. Sie reden direkt mit dem, der Ihre Website baut.</p>
+    <p class="lead">Und weil Sie erst nach Fertigstellung und Freigabe bezahlen, tragen wir das Risiko, nicht Sie.</p></div>
+  <div class="tbl rv d1"><table>
+    <caption class="skip">Vergleich: Baukasten, typische Agentur und JUMA</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Baukasten</th><th scope="col">Typische Agentur</th><th scope="col" class="us">JUMA</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Preis</th><td>monatliche Gebühr, dauerhaft</td><td>oft mehrere tausend Euro</td><td class="us">ab 150 € einmalig</td></tr>
+      <tr><th scope="row">Fertig in</th><td>Ihrer Freizeit</td><td>oft mehrere Wochen</td><td class="us">48 Stunden bis 7 Tage</td></tr>
+      <tr><th scope="row">Bezahlung</th><td>vorab, jeden Monat</td><td>Anzahlung vorab</td><td class="us">nach Ihrer Freigabe</td></tr>
+      <tr><th scope="row">Ansprechpartner</th><td>Support-Chat</td><td>wechselnd</td><td class="us">der, der Ihre Website baut</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="sec sec-alt" id="ablauf"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Ablauf</span><h2 class="h2">In vier Schritten zur fertigen Website.</h2><p class="lead">Sobald Texte, Fotos und Speisekarte vorliegen, geht es schnell. Die Starter-Website ist in der Regel nach 48 Stunden fertig.</p></div>
+  <ol class="steps">
+    <li class="step"><span class="dot">1</span><small>Kostenlos</small><h3>Anfrage stellen</h3><p>Per WhatsApp oder Formular. Kostenlos und unverbindlich, Antwort innerhalb von 24 Stunden.</p></li><li class="step"><span class="dot">2</span><small>Schritt 2</small><h3>Konzept besprechen</h3><p>Wir klären Ihre Wünsche, sammeln Speisekarte, Fotos und Öffnungszeiten und nennen Ihnen den Festpreis.</p></li><li class="step"><span class="dot">3</span><small>48–72 Stunden</small><h3>Website erstellen</h3><p>Wir gestalten und bauen Ihre Website. Sie sehen den Stand und sagen, was anders sein soll.</p></li><li class="step"><span class="dot">4</span><small>Freigabe</small><h3>Live gehen</h3><p>Wenn Sie zufrieden sind, geht die Website online und Gäste finden Sie sofort. Erst dann bezahlen Sie.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="ueber-uns"><div class="wrap about">
+  <div class="about-art rv" aria-hidden="true"><b>JUMA</b><span>Webdesign aus Düsseldorf</span></div>
+  <div class="rv d1">
+    <span class="eyebrow">Über uns</span>
+    <h2 class="h2">Was steckt hinter <em class="gold">JUMA</em>?</h2>
+    <p style="margin-top:22px">JUMA steht für persönlichen Service, faire Preise und echte Leidenschaft. Wir bauen nicht einfach Websites, wir denken mit, was Ihr Restaurant wirklich braucht.</p>
+    <p>Was uns von großen Agenturen unterscheidet: direkter Kontakt, schnelle Umsetzung und keine unnötigen Kosten. Sie sprechen nicht mit einem Callcenter, sondern mit dem, der Ihre Website baut.</p>
+    <p>Unsere erste Referenz war das Café Calma in Düsseldorf-Bilk. Seitdem wissen wir genau, was Gastronomen brauchen.</p>
+    <dl><div><dd>48 h</dd><dt>Lieferzeit Starter</dt></div><div><dd>24 h</dd><dt>bis zur Antwort</dt></div><div><dd>1</dd><dt>fester Ansprechpartner</dt></div></dl>
+    <a class="more" href="/kontakt/"><span>Kontakt aufnehmen</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div></section>
+
+<section class="sec sec-alt"><div class="wrap"><div class="faq">
+    <aside class="rv"><span class="eyebrow">FAQ</span><h2 class="h2">Häufige Fragen.</h2><p>Ihre Frage ist nicht dabei? <a href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener">Schreiben Sie uns per WhatsApp</a>, wir antworten innerhalb von 24 Stunden.</p></aside>
+    <div class="faq-list rv d1"><details open><summary>Was kostet eine Website bei JUMA?<i aria-hidden="true"></i></summary><p>Feste Preise: Starter 150 €, Komplett 250 €, Premium 400 €. Einmalig, ohne Abo und ohne versteckte Kosten. Als Kleinunternehmer nach § 19 UStG berechnen wir keine Umsatzsteuer.</p></details><details><summary>Wie lange dauert die Erstellung?<i aria-hidden="true"></i></summary><p>Das Starter-Paket ist in der Regel innerhalb von 48 Stunden fertig, Komplett in 3–5 Tagen, Premium in 5–7 Tagen. Das hängt auch davon ab, wie schnell Texte, Fotos und Speisekarte vorliegen.</p></details><details><summary>Muss ich vorher etwas bezahlen?<i aria-hidden="true"></i></summary><p>Nein. Bezahlt wird nach Fertigstellung und Ihrer Freigabe. Nur die monatlichen Pflege- und Social-Media-Pakete werden im Voraus für den Monat berechnet.</p></details><details><summary>Brauche ich technisches Wissen?<i aria-hidden="true"></i></summary><p>Nein. Sie schicken uns Ihre Inhalte, also Texte, Bilder, Logo und Speisekarte. Den Rest machen wir.</p></details><details><summary>Was passiert nach der Fertigstellung?<i aria-hidden="true"></i></summary><p>Ihre Website geht online. Mit der Basis Pflege für 25 € im Monat halten wir Speisekarte, Preise, Events und Fotos aktuell.</p></details><details><summary>Kann ich die Website später ändern lassen?<i aria-hidden="true"></i></summary><p>Ja. In der Basis Pflege sind unbegrenzte Textänderungen enthalten. Sie schreiben uns per WhatsApp, wir antworten innerhalb von 24 Stunden.</p></details></div>
+  </div>
+  <p class="rv" style="margin-top:28px"><a class="more" href="/faq/"><span>Alle Fragen ansehen</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</div></section>
+<section class="sec" id="kontakt"><div class="wrap cta">
+    <div class="rv">
+      <span class="eyebrow">Kontakt</span>
+      <h2 class="h2">Bereit für Ihren Auftritt?</h2>
+      <p class="lead">Schreiben Sie uns kurz, worum es geht. Innerhalb von 24 Stunden bekommen Sie eine Antwort und einen festen Preis.</p>
+      <ul class="promises"><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Kostenlose Erstberatung</li><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Antwort innerhalb von 24 Stunden</li><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>100 % unverbindlich</li><li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Festpreis vor Projektstart</li></ul>
+      <div class="contact-lines">
+        <a href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.69-1.49a11.3 11.3 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg> +49 176 80257270 (WhatsApp)</a>
+        <a href="mailto:mateo.sdlm@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> mateo.sdlm@gmail.com</a>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Düsseldorf und Umgebung</span>
+      </div>
+    </div>
+    <div class="picker rv d1" data-picker>
+    <b>Wobei können wir helfen?</b>
+    <small>Wählen Sie aus, was am besten passt.</small>
+    <fieldset><legend class="skip">Ihr Vorhaben</legend>
+      <label class="opt"><input type="radio" name="vorhaben" value="starter" data-msg="Hallo JUMA, ich interessiere mich für die Starter-Website (150 €)." checked><b>Starter-Website</b><span>150 €, fertig in 48 Stunden</span></label><label class="opt"><input type="radio" name="vorhaben" value="komplett" data-msg="Hallo JUMA, ich interessiere mich für die Komplett-Website (250 €)."><b>Komplett-Website</b><span>250 €, bis zu 5 Unterseiten</span></label><label class="opt"><input type="radio" name="vorhaben" value="social" data-msg="Hallo JUMA, ich interessiere mich für die Social-Media-Betreuung (Instagram und TikTok)."><b>Instagram und TikTok</b><span>ab 39 € im Monat</span></label><label class="opt"><input type="radio" name="vorhaben" value="unsicher" data-msg="Hallo JUMA, ich brauche eine Website für mein Restaurant und bin noch unsicher, welches Paket passt."><b>Noch unsicher</b><span>Wir beraten Sie kostenlos</span></label>
+    </fieldset>
+    <a class="btn" data-wa href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.69-1.49a11.3 11.3 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg> Weiter per WhatsApp</a>
+    <p class="alt">Lieber per E-Mail? <a href="mailto:mateo.sdlm@gmail.com?subject=Anfrage%20Website%20f%C3%BCr%20mein%20Restaurant">mateo.sdlm@gmail.com</a></p>
+  </div>
+  </div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
       <div>
-        <div class="hero-badge">Webdesign · Restaurants &amp; Cafés · Düsseldorf</div>
-        <h1 class="hero-h1">Website für Ihr<br>Restaurant –<br><em>ab 150 €.</em></h1>
-        <p class="hero-p">Professionell. Mobiloptimiert. Fertig in 48 Stunden. Kein Abo, keine versteckten Kosten – nur eine starke Website die Gäste bringt.</p>
-        <div class="trust-row" style="margin-bottom:0;">
-          <div class="trust-cell"><div class="trust-n">150€</div><div class="trust-l">Starter Website – kein Abo</div></div>
-          <div class="trust-cell"><div class="trust-n">250€</div><div class="trust-l">Komplett Website bis 5 Seiten</div></div>
-          <div class="trust-cell"><div class="trust-n">48h</div><div class="trust-l">Fertig in 48 Stunden</div></div>
-        </div>
-      </div>
-      <!-- QUICK FORM -->
-      <div style="background:#141414;border:1px solid rgba(201,168,76,0.2);padding:32px;flex-shrink:0;">
-        <div style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Kostenlos anfragen</div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:20px;">Was brauchen Sie?</div>
-        <form onsubmit="submitQuickForm(event)" style="display:flex;flex-direction:column;gap:10px;">
-          <input id="qname" type="text" placeholder="Ihr Name *" required style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--white);padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(201,168,76,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'">
-          <input id="qphone" type="tel" placeholder="Telefon / WhatsApp *" required style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--white);padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(201,168,76,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'">
-          <select id="qservice" required style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.08);color:var(--white);padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(201,168,76,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'">
-            <option value="">Was suchen Sie? *</option>
-            <option>Starter Website (150 €)</option>
-            <option>Komplett Website (250 €)</option>
-            <option>Premium Website (400 €)</option>
-            <option>Basis Pflege (25 €/Monat)</option>
-            <option>Social Media Starter (39 €/Monat)</option>
-            <option>Social Media Pro (59 €/Monat)</option>
-            <option>Ich bin noch unsicher</option>
-          </select>
-          <textarea id="qmsg" rows="3" placeholder="Kurze Beschreibung (optional)" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--white);padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;resize:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(201,168,76,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'"></textarea>
-          <button type="submit" style="background:var(--gold);color:var(--black);border:none;padding:14px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;letter-spacing:0.05em;transition:background 0.2s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">Jetzt kostenlos anfragen →</button>
-          <p style="font-size:0.72rem;color:rgba(250,250,247,0.25);text-align:center;line-height:1.5;">Kostenlos &amp; unverbindlich · Antwort in 24h</p>
-        </form>
-      </div>
-    </div>
-  </div>
-  <div class="how-section">
-    <div class="how-inner">
-      <div class="stag">Der Prozess</div>
-      <h2 class="stitle">In 4 Schritten zur fertigen Website</h2>
-      <div class="how-grid">
-        <div class="how-step"><div class="step-circle">1</div><div class="step-t">Anfrage stellen</div><div class="step-d">Kostenlos per WhatsApp oder Formular</div></div>
-        <div class="how-step"><div class="step-circle">2</div><div class="step-t">Konzept besprechen</div><div class="step-d">Wir klären Ihre Wünsche und machen ein Angebot</div></div>
-        <div class="how-step"><div class="step-circle">3</div><div class="step-t">Website erstellen</div><div class="step-d">Professionelles Design in 48–72 Stunden</div></div>
-        <div class="how-step"><div class="step-circle">4</div><div class="step-t">Live gehen</div><div class="step-d">Ihre Website ist online – Gäste finden Sie sofort</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="why-section">
-    <div class="why-inner">
-      <div class="stag">Warum JUMA</div>
-      <h2 class="stitle">Was uns auszeichnet</h2>
-      <div class="why-grid">
-        <div class="why-card"><div class="why-icon">⚡</div><div class="why-t">Blitzschnelle Umsetzung</div><div class="why-d">Kein monatelanges Warten. Ihre Website ist in 48 Stunden fertig – professionell und ohne Kompromisse.</div></div>
-        <div class="why-card"><div class="why-icon">💬</div><div class="why-t">Direkter Ansprechpartner</div><div class="why-d">Kein Callcenter. Sie reden direkt mit demjenigen, der Ihre Website baut – jederzeit erreichbar.</div></div>
-        <div class="why-card"><div class="why-icon">💰</div><div class="why-t">Faire Festpreise</div><div class="why-d">Keine versteckten Kosten, keine Überraschungen. Alles wird vorab klar vereinbart.</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SOCIAL MEDIA TEASER -->
-  <div style="padding:96px 64px;">
-    <div class="teaser-grid" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <div style="background:var(--dark);border:1px solid rgba(201,168,76,0.12);padding:28px 32px;display:flex;align-items:center;gap:20px;">
-          <span style="font-size:2rem;">📲</span>
-          <div><div style="font-size:0.88rem;font-weight:600;margin-bottom:4px;">Content Erstellung</div><div style="font-size:0.78rem;color:rgba(250,250,247,0.35);">Fotos, Reels & Videos für Instagram & TikTok</div></div>
-        </div>
-        <div style="background:var(--dark);border:1px solid rgba(201,168,76,0.12);padding:28px 32px;display:flex;align-items:center;gap:20px;">
-          <span style="font-size:2rem;">📅</span>
-          <div><div style="font-size:0.88rem;font-weight:600;margin-bottom:4px;">Posting Planung</div><div style="font-size:0.78rem;color:rgba(250,250,247,0.35);">Regelmäßig & zum optimalen Zeitpunkt</div></div>
-        </div>
-        <div style="background:var(--dark);border:1px solid rgba(201,168,76,0.12);padding:28px 32px;display:flex;align-items:center;gap:20px;">
-          <span style="font-size:2rem;">📈</span>
-          <div><div style="font-size:0.88rem;font-weight:600;margin-bottom:4px;">Account Betreuung</div><div style="font-size:0.78rem;color:rgba(250,250,247,0.35);">Wachstum, Strategie & monatliches Reporting</div></div>
-        </div>
+        <a class="logo" href="/">JUM<span>A</span></a>
+        <p>Webdesign für Restaurants, Cafés und Imbisse in Düsseldorf. Festpreis ab 150 €, bezahlt wird nach Freigabe.</p>
       </div>
       <div>
-        <div class="stag">Social Media</div>
-        <h2 class="stitle">Mehr Reichweite.<br><em style="font-style:italic;color:var(--gold);">Mehr Gäste.</em></h2>
-        <p style="color:rgba(250,250,247,0.5);line-height:1.85;font-size:0.95rem;margin-bottom:32px;">Wir übernehmen Ihren Instagram und TikTok komplett – Content Erstellung, Posting-Planung und Betreuung. Sie kochen. Wir posten.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button class="btn-g" onclick="showPage('socialmedia')">Mehr erfahren</button>
-          <button class="btn-o" onclick="openModalWithContext('socialmedia')">Jetzt anfragen</button>
-        </div>
+        <h3>Angebot</h3>
+        <ul><li><a href="/preise/">Preise</a></li><li><a href="/#leistungen">Leistungen</a></li><li><a href="/social-media/">Social Media</a></li><li><a href="/#ablauf">Ablauf</a></li></ul>
       </div>
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ ÜBER UNS ══ -->
-<div class="page" id="ueber">
-  <div class="ueber-wrap">
-    <div class="ueber-grid">
       <div>
-        <div class="stag">Über uns</div>
-        <h2 class="stitle">Was steckt hinter <em style="font-style:italic;color:var(--gold);">JUMA</em>?</h2>
-        <p class="ueber-p">JUMA steht für <strong>persönlichen Service, faire Preise und echte Leidenschaft.</strong> Wir bauen nicht einfach Websites – wir denken mit, was Ihr Restaurant wirklich braucht.</p>
-        <p class="ueber-p">Was uns von großen Agenturen unterscheidet? <strong>Direkter Kontakt, schnelle Umsetzung und keine unnötigen Kosten.</strong> Bei uns reden Sie nicht mit einem Callcenter, sondern direkt mit demjenigen, der Ihre Website baut.</p>
-        <p class="ueber-p" style="margin-bottom:28px;">Unsere erste Referenz: <strong>Café Calma in Düsseldorf-Bilk.</strong> Seitdem wissen wir genau, was Gastronomen brauchen – und wie wir es umsetzen.</p>
-        <button class="btn-g" onclick="openModal()">Jetzt anfragen</button>
+        <h3>JUMA</h3>
+        <ul><li><a href="/#ueber-uns">Über uns</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/kontakt/">Kontakt</a></li></ul>
       </div>
-      <div class="ueber-stats-grid">
-        <div class="ueber-stat"><div class="ueber-n">1</div><div class="ueber-l">Abgeschlossenes Projekt</div></div>
-        <div class="ueber-stat"><div class="ueber-n">48h</div><div class="ueber-l">Durchschnittliche Lieferzeit</div></div>
-        <div class="ueber-stat"><div class="ueber-n">100%</div><div class="ueber-l">Persönlicher Service</div></div>
-        <div class="ueber-stat"><div class="ueber-n">∞</div><div class="ueber-l">Motivation &amp; Leidenschaft</div></div>
-      </div>
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ LEISTUNGEN ══ -->
-<div class="page" id="leistungen">
-  <div class="leistungen-wrap">
-    <div class="leistungen-inner">
-      <div class="stag">Leistungen</div>
-      <h2 class="stitle">Was JUMA für Sie macht</h2>
-      <p style="color:rgba(250,250,247,0.52);max-width:500px;line-height:1.75;">Alles aus einer Hand – von der ersten Idee bis zur fertigen Website und darüber hinaus.</p>
-      <div class="svc-grid">
-        <div class="svc-card"><span class="svc-icon">🎨</span><div class="svc-t">Individuelles Design</div><p class="svc-d">Kein Template. Jede Website wird speziell für Ihr Restaurant gestaltet.</p></div>
-        <div class="svc-card"><span class="svc-icon">📱</span><div class="svc-t">Mobiloptimierung</div><p class="svc-d">Über 70 % der Gäste suchen mit dem Handy. Ihre Website sieht überall perfekt aus.</p></div>
-        <div class="svc-card"><span class="svc-icon">🍽️</span><div class="svc-t">Speisekartenintegration</div><p class="svc-d">Ihre Speisekarte direkt auf der Website – übersichtlich und leicht aktualisierbar.</p></div>
-        <div class="svc-card"><span class="svc-icon">📅</span><div class="svc-t">Eventankündigungen</div><p class="svc-d">Livemusik, Brunch oder Sondermenü? Wir zeigen Ihre Events prominent.</p></div>
-        <div class="svc-card"><span class="svc-icon">📍</span><div class="svc-t">Google Maps &amp; Kontakt</div><p class="svc-d">Interaktive Karte, Telefonnummer, Öffnungszeiten – alles auf einen Blick.</p></div>
-        <div class="svc-card"><span class="svc-icon">🔧</span><div class="svc-t">Laufende Pflege</div><p class="svc-d">Mit unserem Pflegepaket halten wir Ihre Website immer aktuell.</p></div>
-        <div class="svc-card" style="border-top:1px solid rgba(201,168,76,0.3);"><span class="svc-icon">📲</span><div class="svc-t">Social Media Betreuung</div><p class="svc-d">Content Erstellung, Posting-Planung und vollständige Betreuung Ihres Instagram &amp; TikTok Accounts.</p><button class="svc-btn" onclick="showPage('socialmedia')">Mehr erfahren →</button></div>
-      </div>
-      <div style="text-align:center;margin-top:48px;">
-        <button class="btn-g" onclick="showPage('socialmedia')">Social Media Services ansehen</button>
-      </div>
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ PREISE ══ -->
-<div class="page" id="preise">
-  <div class="preise-wrap">
-    <div class="preise-inner">
-      <div class="stag">Preise</div>
-      <h2 class="stitle">Transparente Preise.<br>Keine Überraschungen.</h2>
-      <p style="color:rgba(250,250,247,0.52);line-height:1.75;margin-top:10px;">Einmalkosten – keine versteckten Gebühren.</p>
-      <div class="price-grid">
-        <div class="price-card">
-          <div class="price-name">Starter</div>
-          <div class="price-num">150 <span>€</span></div>
-          <p class="price-desc">Perfekt für kleine Cafés, die online sichtbar sein möchten.</p>
-          <div class="price-div"></div>
-          <ul class="price-feats"><li>1-seitige Website</li><li>Speisekarte &amp; Öffnungszeiten</li><li>Kontakt &amp; Adresse</li><li>Mobiloptimiert</li><li>Fertig in 48 Stunden</li></ul>
-          <button class="price-btn price-btn-o" onclick="openModal()">Jetzt anfragen</button>
-        </div>
-        <div class="price-card feat">
-          <div class="price-name">Komplett</div>
-          <div class="price-num">250 <span>€</span></div>
-          <p class="price-desc">Die beliebteste Wahl – alles was Ihr Restaurant für einen starken Onlineauftritt braucht.</p>
-          <div class="price-div"></div>
-          <ul class="price-feats"><li>Bis zu 5 Unterseiten</li><li>Speisekarte, Events, Galerie</li><li>Google Maps Integration</li><li>Kontaktformular</li><li>Instagram-Verlinkung</li><li>Mobiloptimiert</li><li>Fertig in 3–5 Tagen</li></ul>
-          <button class="price-btn price-btn-f" onclick="openModal()">Jetzt anfragen</button>
-        </div>
-        <div class="price-card">
-          <div class="price-name">Premium</div>
-          <div class="price-num">400 <span>€</span></div>
-          <p class="price-desc">Für Restaurants &amp; Cafés, die herausstechen und maximale Wirkung erzielen wollen.</p>
-          <div class="price-div"></div>
-          <ul class="price-feats"><li>Individuelle Gestaltung</li><li>Bis zu 10 Unterseiten</li><li>Online-Reservierungssystem</li><li>Google Maps &amp; Bewertungen</li><li>SEO-Optimierung</li><li>Professionelle Fotovorbereitung</li><li>Fertig in 5–7 Tagen</li></ul>
-          <button class="price-btn price-btn-o" onclick="openModal()">Jetzt anfragen</button>
-        </div>
-      </div>
-
-      <!-- MONATLICHE PAKETE -->
-      <div style="margin-top:80px;">
-        <div class="stag">Monatlich</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;margin-bottom:8px;">Monatliche Pakete</h3>
-        <p style="color:rgba(250,250,247,0.52);line-height:1.75;margin-bottom:48px;">Website aktuell halten – oder gleich mit Social Media durchstarten.</p>
-        <div class="price-grid">
-          <div class="price-card">
-            <div class="price-name">Basis Pflege</div>
-            <div class="price-num">25 <span>€/Monat</span></div>
-            <p class="price-desc">Ihre Website immer aktuell – ohne Aufwand für Sie.</p>
-            <div class="price-div"></div>
-            <ul class="price-feats">
-              <li>Unbegrenzte Textänderungen</li>
-              <li>Menü &amp; Preise aktualisieren</li>
-              <li>Events hinzufügen</li>
-              <li>Fotos austauschen</li>
-              <li>Antwort innerhalb 24h</li>
-            </ul>
-            <button class="price-btn price-btn-o" onclick="openModal()">Jetzt anfragen</button>
-          </div>
-          <div class="price-card feat">
-            <div class="price-name">Social Media Starter</div>
-            <div class="price-num">39 <span>€/Monat</span></div>
-            <p class="price-desc">Website-Pflege plus erste Social Media Präsenz – ideal zum Einstieg.</p>
-            <div class="price-div"></div>
-            <ul class="price-feats">
-              <li>Alles aus Basis Pflege</li>
-              <li>2 Instagram-Posts pro Woche</li>
-              <li>Professionelle Captions &amp; Hashtags</li>
-              <li>Einheitliches Erscheinungsbild</li>
-              <li>Monatliches Feedback-Gespräch</li>
-            </ul>
-            <button class="price-btn price-btn-f" onclick="openModal()">Jetzt anfragen</button>
-          </div>
-          <div class="price-card">
-            <div class="price-name">Social Media Pro</div>
-            <div class="price-num">59 <span>€/Monat</span></div>
-            <p class="price-desc">Vollständige Social Media Betreuung für maximale Reichweite und Wachstum.</p>
-            <div class="price-div"></div>
-            <ul class="price-feats">
-              <li>Alles aus Social Media Starter</li>
-              <li>Täglich Stories &amp; Reels</li>
-              <li>TikTok Betreuung</li>
-              <li>Wachstumsstrategie</li>
-              <li>Community Management</li>
-              <li>Monatliches Reporting</li>
-            </ul>
-            <button class="price-btn price-btn-o" onclick="openModal()">Jetzt anfragen</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ KONTAKT ══ -->
-<div class="page" id="kontakt">
-  <div class="kontakt-wrap">
-    <div class="kontakt-grid">
       <div>
-        <div class="stag">Kontakt</div>
-        <h2 class="stitle">Bereit für Ihren Auftritt?</h2>
-        <p class="k-info-p">Schreiben Sie uns – wir melden uns innerhalb von 24 Stunden. Kostenlos und unverbindlich.</p>
-        <a href="https://wa.me/4917680257270" target="_blank" class="k-detail"><div class="k-icon">💬</div><span>+49 176 80257270 (WhatsApp)</span></a>
-        <a class="k-detail inject-mail"><div class="k-icon">✉️</div><span><span class="__cf_email__" data-cfemail="aec3cfdacbc180ddcac2c3eec9c3cfc7c280cdc1c3">[email&#160;protected]</span></span></a>
-        <div class="k-detail"><div class="k-icon">📍</div><span>Düsseldorf &amp; Umgebung</span></div>
-      </div>
-      <form class="k-form" onsubmit="submitForm(event)">
-        <div class="f-row">
-          <div class="f-grp"><label>Name *</label><input id="fn" type="text" placeholder="Max Mustermann" required></div>
-          <div class="f-grp"><label>Telefon *</label><input id="ft" type="tel" placeholder="+49 ..." required></div>
-        </div>
-        <div class="f-grp"><label>E-Mail *</label><input id="fe" type="email" placeholder="restaurant@beispiel.de" required></div>
-        <div class="f-grp"><label>Service auswählen *</label>
-          <select id="fp" required>
-            <option value="">Bitte auswählen...</option>
-            <optgroup label="Webdesign (einmalig)">
-              <option>Starter Website (150 €)</option>
-              <option>Komplett Website (250 €)</option>
-              <option>Premium Website (400 €)</option>
-            </optgroup>
-            <optgroup label="Monatliche Pakete">
-              <option>Basis Pflege (25 €/Monat)</option>
-              <option>Social Media Starter (39 €/Monat)</option>
-              <option>Social Media Pro (59 €/Monat)</option>
-            </optgroup>
-            <option>Ich bin noch unsicher</option>
-          </select>
-        </div>
-        <div class="f-grp"><label>Projektbeschreibung *</label><textarea id="fm" placeholder="Beschreiben Sie kurz Ihr Projekt..." required></textarea></div>
-        <div class="f-grp"><label>Budget (optional)</label><input id="fb" type="text" placeholder="z.B. 300 €"></div>
-        <button type="submit" class="f-submit">Jetzt anfragen →</button>
-        <p class="f-note">Nach dem Absenden öffnen sich Ihr E-Mail-Programm und WhatsApp mit Ihrer Anfrage vorausgefüllt.</p>
-      </form>
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ IMPRESSUM ══ -->
-<div class="page" id="impressum">
-  <div class="legal-wrap">
-    <div class="legal-inner">
-      <button class="legal-back" onclick="showPage('start')">← Zurück zur Startseite</button>
-      <h2 class="legal-title">Impressum</h2>
-      <h2>Angaben gemäß § 5 TMG</h2>
-      <p>Mateo Sainz de la Maza<br>JUMA Webdesign<br>Naegelestr. 19<br>40225 Düsseldorf<br>Deutschland</p>
-      <h2>Kontakt</h2>
-      <p>Telefon: +49 176 80257270<br>E-Mail: mateo.sdlm@gmail.com</p>
-      <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
-      <p>Mateo Sainz de la Maza, Naegelestr. 19, 40225 Düsseldorf</p>
-      <h2>Kleinunternehmerregelung</h2>
-      <p>Gemäß § 19 Abs. 1 UStG wird keine Umsatzsteuer berechnet und ausgewiesen.</p>
-      <h2>Online-Streitbeilegung</h2>
-      <p>Die EU-Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet, an einem Schlichtungsverfahren teilzunehmen.</p>
-      <h2>Haftungsausschluss</h2>
-      <p>Die Inhalte wurden sorgfältig erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen.</p>
-      <h2>Urheberrecht</h2>
-      <p>Die Inhalte dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung bedarf der schriftlichen Zustimmung von JUMA Webdesign.</p>
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ DATENSCHUTZ ══ -->
-<div class="page" id="datenschutz">
-  <div class="legal-wrap">
-    <div class="legal-inner">
-      <button class="legal-back" onclick="showPage('start')">← Zurück zur Startseite</button>
-      <h2 class="legal-title">Datenschutzerklärung</h2>
-      <h2>1. Verantwortlicher</h2>
-      <p>Mateo Sainz de la Maza<br>JUMA Webdesign<br>Naegelestr. 19, 40225 Düsseldorf<br>E-Mail: mateo.sdlm@gmail.com</p>
-      <h2>2. Hosting</h2>
-      <p>Diese Website wird über GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf der Website können technische Daten (IP-Adresse, Browsertyp, Zugriffszeitpunkt) in Server-Logs gespeichert werden. Weitere Informationen: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank">GitHub Privacy Statement</a>.</p>
-      <h2>3. Google Fonts</h2>
-      <p>Diese Website verwendet Google Fonts (Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA). Beim Laden der Schriften wird eine Verbindung zu Google-Servern hergestellt, dabei kann Ihre IP-Adresse übertragen werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einheitlicher Darstellung). Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank">Google Datenschutzerklärung</a>.</p>
-      <h2>4. Kontaktaufnahme</h2>
-      <p>Wenn Sie uns per E-Mail oder WhatsApp kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage gespeichert. Eine Weitergabe an Dritte findet nicht statt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
-      <h2>5. Cookies</h2>
-      <p>Diese Website verwendet ausschließlich technisch notwendige Cookies (z.B. zur Speicherung Ihrer Cookie-Einwilligung). Es werden keine Tracking- oder Analyse-Cookies eingesetzt.</p>
-      <h2>6. Ihre Rechte (DSGVO)</h2>
-      <p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) sowie Datenübertragbarkeit (Art. 20). Zur Ausübung Ihrer Rechte wenden Sie sich an: mateo.sdlm@gmail.com</p>
-      <h2>7. Beschwerderecht</h2>
-      <p>Sie haben das Recht, sich bei der zuständigen Aufsichtsbehörde zu beschweren. Zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), <a href="https://www.ldi.nrw.de" target="_blank">www.ldi.nrw.de</a>.</p>
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ AGB ══ -->
-<div class="page" id="agb">
-  <div class="legal-wrap">
-    <div class="legal-inner">
-      <button class="legal-back" onclick="showPage('start')">← Zurück zur Startseite</button>
-      <h2 class="legal-title">Allgemeine Geschäftsbedingungen</h2>
-      <h2>1. Geltungsbereich</h2>
-      <p>Diese AGB gelten für alle Verträge zwischen JUMA Webdesign und dem Auftraggeber über die Erstellung und Pflege von Websites.</p>
-      <h2>2. Leistungsumfang</h2>
-      <p>Der Leistungsumfang ergibt sich aus dem individuellen Angebot, das JUMA vor Auftragserteilung schriftlich unterbreitet. Änderungen bedürfen einer gesonderten Vereinbarung.</p>
-      <h2>3. Preise und Zahlung</h2>
-      <p>Alle Preise sind Festpreise. Zahlung erfolgt nach Fertigstellung und Freigabe. Pflegepakete werden monatlich im Voraus fakturiert.</p>
-      <h2>4. Mitwirkungspflichten</h2>
-      <p>Der Kunde stellt alle notwendigen Inhalte (Texte, Bilder, Logos) rechtzeitig zur Verfügung. Verzögerungen durch fehlende Inhalte führen nicht zur Haftung von JUMA.</p>
-      <h2>5. Urheberrecht</h2>
-      <p>Nach vollständiger Bezahlung erhält der Kunde das Nutzungsrecht. Das Urheberrecht verbleibt bei JUMA. JUMA behält sich vor, erstellte Websites als Referenz zu nennen.</p>
-      <h2>6. Kündigung Pflegevertrag</h2>
-      <p>Der monatliche Pflegevertrag ist jederzeit mit 2 Wochen Frist zum Monatsende kündbar – per WhatsApp oder E-Mail.</p>
-    </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<!-- ══ EXTRAS ══ -->
-<!-- ══ REICHWEITE ══ -->
-<div class="page" id="socialmedia">
-  <div style="padding:110px 64px 90px;width:100%;">
-    <div style="max-width:1100px;margin:0 auto;">
-      <div class="stag">Social Media</div>
-      <h2 class="stitle">Social Media –<br><em style="font-style:italic;color:var(--gold);">Mehr Gäste. Mehr Sichtbarkeit.</em></h2>
-      <p style="color:rgba(250,250,247,0.5);font-size:0.95rem;line-height:1.8;max-width:560px;margin-bottom:72px;">Wir übernehmen Ihren Instagram und TikTok Account vollständig – von der Content Erstellung bis zum Posting. Sie kochen, wir posten.</p>
-
-      <div class="srv-block">
-        <div class="srv-header">
-          <div class="srv-num">01</div>
-          <div>
-            <div class="stag">Content</div>
-            <h3 class="srv-title">Content Erstellung</h3>
-            <p class="srv-desc">Wir erstellen professionellen Content speziell für Ihr Restaurant – Fotos, Reels, Stories. Alles auf Ihre Marke und Zielgruppe zugeschnitten.</p>
-            <ul class="srv-list">
-              <li>Monatliche Content-Shootings</li>
-              <li>Reels &amp; TikTok Videos</li>
-              <li>Stories &amp; Highlights</li>
-              <li>Captions &amp; Hashtag Strategie</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="srv-divider"></div>
-
-      <div class="srv-block">
-        <div class="srv-header">
-          <div class="srv-num">02</div>
-          <div>
-            <div class="stag">Planung</div>
-            <h3 class="srv-title">Posting Planung</h3>
-            <p class="srv-desc">Kein chaotisches Posten mehr. Wir erstellen einen monatlichen Content-Plan und posten zum optimalen Zeitpunkt – automatisch und konsistent.</p>
-            <ul class="srv-list">
-              <li>Monatlicher Content-Kalender</li>
-              <li>Optimale Posting-Zeiten</li>
-              <li>Konsistentes Erscheinungsbild</li>
-              <li>Regelmäßige Abstimmung mit Ihnen</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="srv-divider"></div>
-
-      <div class="srv-block">
-        <div class="srv-header">
-          <div class="srv-num">03</div>
-          <div>
-            <div class="stag">Betreuung</div>
-            <h3 class="srv-title">Instagram &amp; TikTok Betreuung</h3>
-            <p class="srv-desc">Wir betreuen Ihre Accounts vollständig – Community Management, Kommentare beantworten, Wachstumsstrategie und monatliches Reporting.</p>
-            <ul class="srv-list">
-              <li>Instagram &amp; TikTok vollständig betreut</li>
-              <li>Community Management</li>
-              <li>Wachstumsstrategie</li>
-              <li>Monatliches Reporting</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div style="margin-top:72px;padding:48px;border:1px solid rgba(201,168,76,0.2);text-align:center;background:rgba(201,168,76,0.03);">
-        <div class="stag">Bereit für mehr Reichweite?</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:12px;">Kostenlose Erstberatung</h3>
-        <p style="color:rgba(250,250,247,0.45);font-size:0.9rem;margin-bottom:28px;">Wir analysieren Ihren Account und zeigen Ihnen kostenlos das Potenzial.</p>
-        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn-g" onclick="openModalWithContext('socialmedia')">Jetzt anfragen</button>
-          <a href="https://wa.me/4917680257270?text=Hallo%21%20Ich%20interessiere%20mich%20f%C3%BCr%20die%20Social%20Media%20Betreuung%20(Instagram%20%26%20TikTok)%20von%20JUMA." target="_blank" class="btn-o">WhatsApp schreiben</a>
-        </div>
+        <h3>Kontakt</h3>
+        <ul><li><a href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener">WhatsApp +49 176 80257270</a></li><li><a href="mailto:mateo.sdlm@gmail.com">mateo.sdlm@gmail.com</a></li><li><a href="/kontakt/">Düsseldorf und Umgebung</a></li></ul>
       </div>
     </div>
-  </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<style>
-.svc-btn{
-  background:none; border:1px solid rgba(201,168,76,0.4); color:var(--gold);
-  padding:10px 20px; font-size:0.8rem; cursor:pointer; margin-top:16px;
-  font-family:'DM Sans',sans-serif; transition:all 0.2s; letter-spacing:0.04em;
-}
-.svc-btn:hover{ background:var(--gold); color:var(--black); }
-.srv-block{ margin-bottom:16px; }
-.srv-header{ display:grid; grid-template-columns:80px 1fr; gap:32px; align-items:start; margin-bottom:28px; }
-.srv-num{ font-family:'Playfair Display',serif; font-size:3.5rem; font-weight:900; color:rgba(201,168,76,0.2); line-height:1; padding-top:8px; }
-.srv-title{ font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; margin-bottom:14px; }
-.srv-desc{ color:rgba(250,250,247,0.5); font-size:0.92rem; line-height:1.8; margin-bottom:20px; max-width:580px; }
-.srv-list{ list-style:none; display:flex; flex-direction:column; gap:10px; }
-.srv-list li{ display:flex; align-items:flex-start; gap:12px; font-size:0.85rem; color:rgba(250,250,247,0.6); }
-.srv-list li::before{ content:'—'; color:var(--gold); flex-shrink:0; }
-.srv-media{ margin-left:112px; }
-.srv-placeholder{
-  background:var(--dark); border:1px solid rgba(255,255,255,0.06);
-  height:200px; display:flex; align-items:center; justify-content:center;
-  gap:14px; color:rgba(250,250,247,0.2); font-size:1.2rem;
-}
-.srv-placeholder span{ font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase; }
-.srv-divider{ height:1px; background:rgba(255,255,255,0.06); margin:56px 0; }
-@media(max-width:900px){
-  #socialmedia > div{ padding:80px 24px 56px!important; }
-  .srv-header{ grid-template-columns:1fr; gap:12px; }
-  .srv-num{ font-size:2.5rem; }
-  .srv-media{ margin-left:0; }
-  /* start page teasers */
-  .teaser-grid{ grid-template-columns:1fr!important; gap:32px!important; }
-  #start [style*='padding:96px 64px']{ padding:64px 24px!important; }
-}
-</style><div class="page" id="faq">
-  <div style="padding:100px 60px 80px;width:100%;">
-    <div style="max-width:900px;margin:0 auto;">
-      <div class="stag">FAQ</div>
-      <h2 class="stitle">Häufig gestellte Fragen</h2>
-      <p style="color:rgba(250,250,247,0.5);margin-bottom:48px;font-size:0.95rem;line-height:1.7;">Alles was Sie wissen müssen – bevor Sie anfragen.</p>
-      <div id="faqList"></div>
-      <div style="text-align:center;margin-top:56px;padding:40px;border:1px solid rgba(201,168,76,0.2);border-radius:4px;background:rgba(201,168,76,0.03);">
-        <p style="color:rgba(250,250,247,0.5);margin-bottom:20px;font-size:0.95rem;">Noch eine Frage offen?</p>
-        <button class="btn-g" onclick="openModal()">Jetzt kostenlos anfragen</button>
-      </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> JUMA Webdesign, Düsseldorf</span>
+      <span><a href="/impressum/">Impressum</a> &middot; <a href="/datenschutz/">Datenschutz</a> &middot; <a href="/agb/">AGB</a></span>
     </div>
   </div>
-  <footer>
-    <div class="flogo" onclick="showPage('start')">JUMA</div>
-    <div class="flinks"><a onclick="showPage('impressum')">Impressum</a><a onclick="showPage('datenschutz')">Datenschutz</a><a onclick="showPage('agb')">AGB</a></div>
-    <div class="fcopy">© 2026 JUMA Webdesign</div>
-  </footer>
-</div>
-
-<a href="https://wa.me/4917680257270?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website!" target="_blank" class="wa-float">💬</a>
-
-<style>
-.faq-item{border-bottom:1px solid rgba(255,255,255,0.07);}
-.faq-q{
-  width:100%;display:flex;justify-content:space-between;align-items:center;
-  background:none;border:none;color:var(--white);padding:24px 0;
-  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;
-  text-align:left;gap:16px;transition:color 0.2s;
-}
-.faq-q:hover{color:var(--gold);}
-.faq-icon{font-size:1.4rem;color:var(--gold);flex-shrink:0;transition:transform 0.3s;line-height:1;}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
-.faq-a p{color:rgba(250,250,247,0.58);line-height:1.8;font-size:0.92rem;padding-bottom:24px;}
-.faq-item.open .faq-q{color:var(--gold);}
-@media(max-width:900px){
-  #faq > div{padding:72px 20px 48px!important;}
-}
-</style>
-
-<script>
-var faqs = [
-  ["Wie lange dauert die Erstellung meiner Website?","Das Starter-Paket ist in der Regel <strong>innerhalb von 48 Stunden</strong> fertig. Das Komplett-Paket dauert 3–5 Tage, je nachdem wie schnell wir alle Inhalte zusammen haben."],
-  ["Was kostet eine Website bei JUMA?","Unsere Preise sind transparent: <strong>Starter ab 150 €</strong>, Komplett ab 250 €. Keine versteckten Kosten, keine Überraschungen."],
-  ["Brauche ich technisches Wissen?","<strong>Nein, überhaupt nicht.</strong> Sie liefern uns Ihre Inhalte (Texte, Bilder, Logo) – wir machen den Rest."],
-  ["Was passiert nach der Fertigstellung?","Sie bekommen Ihre Website übergeben und sind sofort online. Mit unserem <strong>Pflegepaket (25 €/Monat)</strong> halten wir alles aktuell."],
-  ["Kann ich die Website später noch ändern lassen?","Ja, jederzeit! Mit dem Pflegepaket sind <strong>unbegrenzte Änderungen</strong> inklusive – einfach per WhatsApp Bescheid sagen, wir erledigen es innerhalb von 24 Stunden."],
-  ["Muss ich einen langen Vertrag unterschreiben?","<strong>Nein.</strong> Die einmaligen Pakete sind ohne Bindung. Das Pflegepaket ist monatlich kündbar – jederzeit mit 2 Wochen Frist. Keine Mindestlaufzeit."],
-  ["Wie läuft die Zusammenarbeit ab?","Ganz einfach: Anfrage stellen → Wünsche besprechen → Inhalte schicken → Website bauen → Freigabe. Alles läuft direkt und unkompliziert per WhatsApp."],
-  ["Für welche Restaurants ist JUMA geeignet?","Für alle! Ob Café, Pizzeria, Asia-Restaurant oder Bistro – wir passen das Design an Ihren Stil an. Spezialisiert auf <strong>Gastronomie in Düsseldorf und Umgebung</strong>."]
-];
-var list = document.getElementById('faqList');
-faqs.forEach(function(f,i){
-  list.innerHTML += '<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>'+f[0]+'</span><span class="faq-icon">+</span></button><div class="faq-a"><p>'+f[1]+'</p></div></div>';
-});
-function toggleFaq(btn){
-  var item=btn.parentElement;
-  var ans=item.querySelector('.faq-a');
-  var icon=btn.querySelector('.faq-icon');
-  var open=item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(function(i){
-    i.classList.remove('open');
-    i.querySelector('.faq-a').style.maxHeight=null;
-    i.querySelector('.faq-icon').textContent='+';
-  });
-  if(!open){
-    item.classList.add('open');
-    ans.style.maxHeight=ans.scrollHeight+'px';
-    icon.textContent='−';
-  }
-}
-</script>
+</footer>
+<a class="wa-float" href="https://wa.me/4917680257270?text=Hallo%20JUMA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website%20f%C3%BCr%20mein%20Restaurant." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.69-1.49a11.3 11.3 0 0 0 5.75 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg></a>
+<script src="/assets/main.js?v=1" defer></script>
 </body>
 </html>
